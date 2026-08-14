@@ -1,0 +1,172 @@
+// 1. Super Class: Student
+class Student {
+    protected int studentID;
+    protected String studentName;
+    protected String department;
+    // Constructors
+    public Student() {}
+    public Student(int studentID, String studentName, String department) {
+        setStudentID(studentID);
+        setStudentName(studentName);
+        this.department = department;
+    }
+    // Validation & Setter for Student ID
+    public boolean setStudentID(int studentID) {
+        if (studentID <= 0) {
+            System.out.println("[Error] Invalid Student ID (" + studentID + "). Student ID must be positive.");
+            return false;
+        }
+        this.studentID = studentID;
+        return true;
+    }
+    // Validation & Setter for Student Name
+    public boolean setStudentName(String studentName) {
+        if (studentName == null || studentName.trim().isEmpty()) {
+            System.out.println("[Error] Student Name cannot be empty.");
+            return false;
+        }
+        this.studentName = studentName;
+        return true;
+    }
+    public void setDepartment(String department) {
+        this.department = department;
+    }
+    // Method to display common details
+    public void displayStudentDetails() {
+        System.out.println("Student ID   : " + studentID);
+        System.out.println("Student Name : " + studentName);
+        System.out.println("Department   : " + department);
+    }
+}
+// 2. Sub Class: UndergraduateStudent
+class UndergraduateStudent extends Student {
+    private int semester;
+    private double cgpa;
+    // Constructors
+    public UndergraduateStudent() {
+        super();
+    }
+    public UndergraduateStudent(int studentID, String studentName, String department, int semester, double cgpa) {
+        super(studentID, studentName, department);
+        setSemester(semester);
+        setCgpa(cgpa);
+    }
+    // Validation & Setter for Semester (Range: 1–8)
+    public boolean setSemester(int semester) {
+        if (semester < 1 || semester > 8) {
+            System.out.println("[Error] Invalid Semester (" + semester + "). Valid range is 1 to 8.");
+            return false;
+        }
+        this.semester = semester;
+        return true;
+    }
+    // Validation & Setter for CGPA (Range: 0–10)
+    public boolean setCgpa(double cgpa) {
+        if (cgpa < 0.0 || cgpa > 10.0) {
+            System.out.println("[Error] Invalid CGPA (" + cgpa + "). Valid range is 0 to 10.");
+            return false;
+        }
+        this.cgpa = cgpa;
+        return true;
+    }
+    // Method to display undergraduate-specific details
+    public void displayUGDetails() {
+        System.out.println("Semester     : " + semester);
+        System.out.println("CGPA         : " + cgpa);
+    }
+}
+// 3. Sub Class: PostgraduateStudent
+class PostgraduateStudent extends Student {
+    private String specialization;
+    private String researchTopic;
+    // Constructors
+    public PostgraduateStudent() {
+        super();
+    }
+    public PostgraduateStudent(int studentID, String studentName, String department, String specialization, String researchTopic) {
+        super(studentID, studentName, department);
+        this.specialization = specialization;
+        setResearchTopic(researchTopic);
+    }
+    public void setSpecialization(String specialization) {
+        this.specialization = specialization;
+    }
+    // Validation & Setter for Research Topic
+    public boolean setResearchTopic(String researchTopic) {
+        if (researchTopic == null || researchTopic.trim().isEmpty()) {
+            System.out.println("[Error] Research Topic cannot be empty.");
+            return false;
+        }
+        this.researchTopic = researchTopic;
+        return true;
+    }
+    // Method to display postgraduate-specific details
+    public void displayPGDetails() {
+        System.out.println("Specialization : " + specialization);
+        System.out.println("Research Topic : " + researchTopic);
+    }
+}
+// 4. Main Class: Test Execution
+public class StudentManagementApp {
+    public static void main(String[] args) {
+        // --- Test Case 1 ---
+        System.out.println("--- Test Case 1: Create UndergraduateStudent Object ---");
+        UndergraduateStudent ug1 = new UndergraduateStudent(101, "Ravi", "CSE", 5, 8.75);
+        ug1.displayStudentDetails();
+        ug1.displayUGDetails();
+        System.out.println();
+        // --- Test Case 2 ---
+        System.out.println("--- Test Case 2: Create PostgraduateStudent Object ---");
+        PostgraduateStudent pg1 = new PostgraduateStudent(201, "Anita", "ECE", "AI", "Computer Vision");
+        pg1.displayStudentDetails();
+        pg1.displayPGDetails();
+        System.out.println();
+        // --- Test Case 3 ---
+        System.out.println("--- Test Case 3: Verify Inheritance of Common Details ---");
+        UndergraduateStudent ug2 = new UndergraduateStudent();
+        ug2.setStudentID(102);
+        ug2.setStudentName("Kiran");
+        ug2.setDepartment("ISE");
+        ug2.displayStudentDetails();
+        System.out.println();
+        // --- Test Case 4 ---
+        System.out.println("--- Test Case 4: Display Undergraduate-Specific Details ---");
+        UndergraduateStudent ug3 = new UndergraduateStudent();
+        ug3.setSemester(7);
+        ug3.setCgpa(9.10);
+        ug3.displayUGDetails();
+        System.out.println();
+        // --- Test Case 5 ---
+        System.out.println("--- Test Case 5: Display Postgraduate-Specific Details ---");
+        PostgraduateStudent pg2 = new PostgraduateStudent();
+        pg2.setSpecialization("Data Science");
+        pg2.setResearchTopic("NLP");
+        pg2.displayPGDetails();
+        System.out.println();
+        // --- Test Case 6 ---
+        System.out.println("--- Test Case 6: Invalid Student ID Validation ---");
+        Student s1 = new Student();
+        s1.setStudentID(-10);
+        System.out.println();
+        // --- Test Case 7 ---
+        System.out.println("--- Test Case 7: Empty Student Name Validation ---");
+        Student s2 = new Student();
+        s2.setStudentName("");
+        System.out.println();
+        // --- Test Case 8 ---
+        System.out.println("--- Test Case 8: Invalid Semester Validation ---");
+        UndergraduateStudent ugInvalidSem = new UndergraduateStudent();
+        ugInvalidSem.setSemester(20);
+        System.out.println();
+        // --- Test Case 9 ---
+        System.out.println("--- Test Case 9: Invalid CGPA Validation ---");
+        UndergraduateStudent ugInvalidCgpa = new UndergraduateStudent();
+        ugInvalidCgpa.setCgpa(12.5);
+        System.out.println();
+        // --- Test Case 10 ---
+        System.out.println("--- Test Case 10: Empty Research Topic Validation ---");
+        PostgraduateStudent pgInvalidTopic = new PostgraduateStudent();
+        pgInvalidTopic.setResearchTopic("");
+        System.out.println();
+    }
+}
